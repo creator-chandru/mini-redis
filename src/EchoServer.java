@@ -6,21 +6,12 @@ class EchoServer{
             ServerSocket serv = new ServerSocket(9000);
             System.out.println("Server is listening on port 9000");
 
-            Socket s = serv.accept();
-            System.out.println("Client Connected");
-
-            BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-            String line = "";
-
-            PrintWriter pw = new PrintWriter(s.getOutputStream(),true);
-
-
-            while((line = in.readLine()) != null){
-                System.out.println("Server: " + line);
-                pw.println("Echo: " + line);
+            while(true){
+                Socket s = serv.accept();
+                ClientHandler client = new ClientHandler(s);
+                Thread t = new Thread(client);
+                t.start();
             }
-
-            s.close();
         }catch(Exception e){
             System.out.println(e.getMessage());
         }
